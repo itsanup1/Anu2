@@ -1,0 +1,5 @@
+[build]
+  # Install from the lockfile first, so the build never relies on a
+  # node_modules folder that is missing or was copied from another machine.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
