@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ivory);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background-color: rgba(232, 196, 192, 0.55);
+    color: var(--color-brown);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-brown);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Subtle cotton paper texture */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+.paper-sheet {
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid rgba(87, 68, 63, 0.1);
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(87, 68, 63, 0.18) 18%,
+    rgba(87, 68, 63, 0.18) 82%,
+    transparent 100%
+  );
+}
+
+/* Subtle tape decoration for scrapbook items */
+.washi-tape {
+  background-color: rgba(232, 196, 192, 0.45);
+  border-left: 1px dashed rgba(128, 81, 91, 0.18);
+  border-right: 1px dashed rgba(128, 81, 91, 0.18);
+  box-shadow: 0 2px 6px rgba(87, 68, 63, 0.08);
+}
+
+.washi-tape-sage {
+  background-color: rgba(164, 173, 150, 0.35);
+  border-left: 1px dashed rgba(87, 68, 63, 0.15);
+  border-right: 1px dashed rgba(87, 68, 63, 0.15);
+  box-shadow: 0 2px 6px rgba(87, 68, 63, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
